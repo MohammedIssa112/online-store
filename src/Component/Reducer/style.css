@@ -1,0 +1,11 @@
+.form{
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+    
+}
+.form button{
+    width: 100px;
+    height: auto;
+    justify-self: cener;
+}

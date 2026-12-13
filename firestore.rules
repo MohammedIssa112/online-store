@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    // المنتجات: الكل يقرأ، الأدمن فقط يكتب
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // مستند المستخدم
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      // عند التسجيل لا يستطيع إلا أن يكون user
+      allow create: if isSignedIn() && request.auth.uid == uid
+                    && request.resource.data.role == "user";
+      // يعدّل بياناته لكن لا يغيّر الـ role
+      allow update: if isSignedIn() && request.auth.uid == uid
+                    && request.resource.data.role == resource.data.role;
+      allow delete: if false;
+    }
+
+    // سلة المستخدم
+    match /users/{uid}/cart/{itemId} {
+      allow read, write: if isSignedIn() && request.auth.uid == uid;
+    }
+  }
+}

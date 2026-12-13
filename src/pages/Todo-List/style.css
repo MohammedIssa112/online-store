@@ -1,0 +1,13 @@
+.container {
+  background: #180044;
+  padding: 30px;
+  color: white;
+  text-align: center;
+  min-height: 400px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
