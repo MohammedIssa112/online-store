@@ -7,7 +7,6 @@ import {
 import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "../../firebase";
 import "../register/register.css";
-
 const errorMessages = {
   "auth/invalid-credential": "الإيميل أو كلمة المرور غير صحيحة",
   "auth/invalid-email": "صيغة الإيميل غير صحيحة",
@@ -22,7 +21,6 @@ export default function Login() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -44,7 +42,7 @@ export default function Login() {
       const snap = await getDoc(doc(db, "users", cred.user.uid));
       const role = snap.exists() ? snap.data().role : "user";
 
-      navigate(role === "admin" ? "/" : "/store");
+      navigate(role === "admin" ? "/admin" : "/store");
     } catch (err) {
       setError(errorMessages[err.code] || "حدث خطأ، حاول مرة أخرى");
     } finally {

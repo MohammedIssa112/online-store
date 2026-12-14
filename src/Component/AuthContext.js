@@ -3,7 +3,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "../firebase";
 
-  const AuthContext = createContext();
+const AuthContext = createContext();
 
 // هذا هو useAuth: يعطيك user و role و isAdmin من أي مكوّن
 export const useAuth = () => useContext(AuthContext);

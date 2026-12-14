@@ -12,7 +12,7 @@ import {
 import { db } from "../../firebase"; // الملف في src/utils/cart/ فالمسار ../../
 
 export async function addToCart(uid, product) {
-  const itemRef = doc(db, "users", uid, "cart", product.productId);
+  const itemRef = doc(db, "users", uid, "cart", String(product.productId));
   const snap = await getDoc(itemRef);
 
   if (snap.exists()) {
@@ -25,6 +25,7 @@ export async function addToCart(uid, product) {
       productImg: product.productImg || "",
       quantity: 1,
     });
+    alert("product has been added successfuly");
   }
 }
 

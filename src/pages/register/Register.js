@@ -5,14 +5,6 @@ import { doc, setDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "../../firebase";
 import "./register.css";
 
-const errorMessages = {
-  "auth/email-already-in-use": "هذا الإيميل مسجّل مسبقاً",
-  "auth/invalid-email": "صيغة الإيميل غير صحيحة",
-  "auth/weak-password": "كلمة المرور ضعيفة (6 أحرف على الأقل)",
-  "auth/operation-not-allowed": "طريقة التسجيل بالإيميل غير مفعّلة في Firebase",
-  "auth/network-request-failed": "تحقق من اتصالك بالإنترنت",
-};
-
 export default function Register() {
   const navigate = useNavigate();
   const [form, setForm] = useState({
@@ -57,7 +49,7 @@ export default function Register() {
 
       navigate("/store");
     } catch (err) {
-      setError(errorMessages[err.code] || "حدث خطأ، حاول مرة أخرى");
+      setError(navigate[err.code] || "حدث خطأ، حاول مرة أخرى");
     } finally {
       setLoading(false);
     }

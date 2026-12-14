@@ -1,30 +1,49 @@
-import { Link, useParams } from "react-router-dom";
-import UserContext from "../UserContext";
-import CartContext from "../CartContext";
-import { useContext } from "react";
+import { useState, useEffect } from "react";
+import { Link, useParams, useNavigate } from "react-router-dom";
+import { getDoc, doc } from "firebase/firestore";
+import { db } from "../../firebase";
+import { useAuth } from "../AuthContext";
+import { addToCart } from "../../utils/cart/cart";
 import "./ProductDetails.css";
 export default function ProductDetails() {
-  const { product } = useContext(UserContext);
-  const { setCart } = useContext(CartContext);
   const { productId } = useParams();
-  const productToView = product.find((item) => item.id === Number(productId));
-
-  const handelAddToCart = (id) => {
-    if (!productToView) return;
-    setCart((prev) => {
-      const existing = prev.find((item) => item.id === id);
-      if (existing) {
-        return prev.map((item) =>
-          item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
-        );
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  console.log(user.uid, productId);
+  useEffect(() => {
+    async function getProduct() {
+      setLoading(true);
+      setProduct(null);
+      try {
+        const snap = await getDoc(doc(db, "products", productId));
+        if (snap.exists()) {
+          setProduct({ ...snap.data(), productId: snap.id });
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
       }
-      return [...prev, { ...productToView, quantity: 1 }];
-    });
-  };
-
+    }
+    getProduct();
+  }, [productId]);
+  async function handelAddToCart(product) {
+    if (!user) {
+      return navigate("/login");
+    }
+    try {
+      await addToCart(user.uid, product);
+    } catch (error) {
+      console.log(error.message);
+    }
+  }
+  if (loading) return <p>Loading...</p>;
+  if (!product) return <Link to="/store">المنتج مش موجود، ارجع للمتجر</Link>;
   return (
     <>
-      {!productToView ? (
+      {!product ? (
         <h2>
           product with id : {productId} is not found back to store page{" "}
           <Link to={"/store"}>
@@ -34,21 +53,17 @@ export default function ProductDetails() {
       ) : (
         <div className="product-details">
           <div className="product-details__image">
-            <img src={productToView.productImg} alt="" />
+            <img src={product.productImg} alt="" />
           </div>
 
           <div className="product-details__info">
-            <h2 className="product-details__name">
-              {productToView.productName}
-            </h2>
+            <h2 className="product-details__name">{product.productName}</h2>
             <p className="product-details__description">
-              {productToView.productDiscription}
+              {product.productDiscription}
             </p>
-            <p className="product-details__price">
-              ${productToView.productPrice}
-            </p>
+            <p className="product-details__price">${product.productPrice}</p>
             <button
-              onClick={() => handelAddToCart(Number(productId))}
+              onClick={() => handelAddToCart(product)}
               className="product-details__btn"
             >
               Add to Cart

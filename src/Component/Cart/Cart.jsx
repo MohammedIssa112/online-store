@@ -1,6 +1,5 @@
 import React from "react";
 import "./style.css";
-import { removeFromCart } from "../../utils/cart/cart";
 function CartComponent({
   imgSrc,
   productName,
@@ -9,7 +8,6 @@ function CartComponent({
   itemPrice,
   increesQuantity,
   decreesQuantity,
-  productId,
   removeItemFromCart,
 }) {
   return (

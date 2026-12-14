@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import CartComponent from "../../Component/Cart/Cart";
 import { useAuth } from "../../Component/AuthContext";
 import "./style.css";
@@ -12,7 +11,7 @@ import {
 } from "../../utils/cart/cart";
 export default function Cart() {
   const [cart, setCart] = useState([]);
-  const { isAdmin, user } = useAuth();
+  const { user } = useAuth();
   useEffect(() => {
     if (!user) return;
 
@@ -29,8 +28,6 @@ export default function Cart() {
   const totalPrice = cart.reduce((total, item) => {
     return total + item.productPrice * item.quantity;
   }, 0);
-
-  console.log("user :" + user.uid);
 
   return (
     <>

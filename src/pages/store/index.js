@@ -1,20 +1,15 @@
-import UserContext from "../../Component/UserContext";
-import CartContext from "../../Component/CartContext";
 import { useAuth } from "../../Component/AuthContext";
-import { useContext, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { getDocs, collection } from "firebase/firestore";
 import { db } from "../../firebase";
 import Products from "../../Component/viewProduct/product";
 import { addToCart } from "../../utils/cart/cart";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import "./style.css";
 export default function Store() {
-  // const { product } = useContext(UserContext);
-  // const { setCart } = useContext(CartContext);
   const [products, setProducts] = useState([]);
-  const { isAdmin, user } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -47,14 +42,18 @@ export default function Store() {
       <div className="products-container">
         {products.map((pro) => (
           <div key={pro.productId}>
-            <Products
-              product={pro}
-              imgSrc={pro.productImg}
-              productName={pro.productName}
-              productDiscription={pro.productDiscription}
-              productPrice={pro.productPrice}
-              addItem={handelAddToCart}
-            />
+            <Link to={`${pro.productId}`}>
+              <Products
+                onClick={() => console.log(pro.productId)}
+                product={pro}
+                imgSrc={pro.productImg}
+                productName={pro.productName}
+                productDiscription={pro.productDiscription}
+                productPrice={pro.productPrice}
+                addItem={handelAddToCart}
+              />
+            </Link>
+
             {/* <button onClick={handelAddToCart}>cart</button> */}
           </div>
         ))}
