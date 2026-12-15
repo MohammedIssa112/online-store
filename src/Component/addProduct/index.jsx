@@ -1,4 +1,4 @@
-import { useState, useRef, useContext } from "react";
+import { useState, useContext } from "react";
 import UserContext from "../UserContext";
 import { db } from "../../firebase";
 import { addDoc, collection } from "firebase/firestore";
