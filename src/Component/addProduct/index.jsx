@@ -6,13 +6,21 @@ import { imageToBase64 } from "../../utils/img/imgToBase64";
 import "./style.css";
 export default function AddProduct() {
   const { product, setProduct } = useContext(UserContext);
-  const [name, setName] = useState("");
-  const [discription, setDiscription] = useState("");
-  const [price, setPrice] = useState("");
-  const [imgUrl, setImgUrl] = useState("");
+  const [name, setName] = useState(null);
+  const [discription, setDiscription] = useState(null);
+  const [price, setPrice] = useState(null);
+  const [imgUrl, setImgUrl] = useState(null);
+  const [loading, setLoading] = useState(false);
   let id =
     product.length > 0 ? Math.max(...product.map((item) => item.id + 1)) : 1;
+  const handelLoadingEnable =
+    loading ||
+    !name?.trim() ||
+    !discription?.trim() ||
+    !price?.trim() ||
+    !imgUrl;
   async function handelAddProduct() {
+    setLoading(true);
     setProduct((prev) => [
       ...prev,
       {
@@ -34,6 +42,7 @@ export default function AddProduct() {
     setDiscription("");
     setPrice("");
     setImgUrl("");
+    setLoading(false);
   }
   async function handleImageChange(e) {
     const file = e.target.files[0];
@@ -106,8 +115,13 @@ export default function AddProduct() {
           />
         </div>
 
-        <button onClick={handelAddProduct} className="submit-btn">
-          Add Product
+        <button
+          style={{ cursor: handelLoadingEnable   ? "not-allowed" : "pointer" }}
+          disabled={handelLoadingEnable}
+          onClick={handelAddProduct}
+          className="submit-btn"
+        >
+          {loading ? "loading..." : "Add Product"}
         </button>
       </form>
     </div>

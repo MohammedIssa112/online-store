@@ -9,9 +9,12 @@ import {
   removeFromCart,
   clearCart,
 } from "../../utils/cart/cart";
+import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
 export default function Cart() {
   const [cart, setCart] = useState([]);
   const { user } = useAuth();
+  toast.dismiss();
   useEffect(() => {
     if (!user) return;
 
@@ -28,7 +31,18 @@ export default function Cart() {
   const totalPrice = cart.reduce((total, item) => {
     return total + item.productPrice * item.quantity;
   }, 0);
-
+  if (cart.length < 1) {
+    return (
+      <div>
+        <h1>
+          cart is empty go to store to buy some things{" "}
+          <Link to={"/store"}>
+            <button className="cart-btn">view store</button>
+          </Link>
+        </h1>
+      </div>
+    );
+  }
   return (
     <>
       <div className="cart-container">

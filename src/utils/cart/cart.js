@@ -10,7 +10,9 @@ import {
   writeBatch,
 } from "firebase/firestore";
 import { db } from "../../firebase"; // الملف في src/utils/cart/ فالمسار ../../
-
+import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
+import "./cart.css";
 export async function addToCart(uid, product) {
   const itemRef = doc(db, "users", uid, "cart", String(product.productId));
   const snap = await getDoc(itemRef);
@@ -25,7 +27,15 @@ export async function addToCart(uid, product) {
       productImg: product.productImg || "",
       quantity: 1,
     });
-    alert("product has been added successfuly");
+    toast.success(
+      <div className="toast-cart">
+        <p>Product added to cart successfully</p>
+        <Link to="/cart" className="toast-cart-btn">
+          View cart
+        </Link>
+      </div>,
+      { autoClose: 4000, closeOnClick: false },
+    );
   }
 }
 

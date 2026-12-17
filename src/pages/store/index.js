@@ -5,7 +5,6 @@ import { db } from "../../firebase";
 import Products from "../../Component/viewProduct/product";
 import { addToCart } from "../../utils/cart/cart";
 import { Link, useNavigate } from "react-router-dom";
-
 import "./style.css";
 export default function Store() {
   const [products, setProducts] = useState([]);
