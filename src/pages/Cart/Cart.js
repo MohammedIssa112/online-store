@@ -19,7 +19,10 @@ export default function Cart() {
   useEffect(() => {
     toast.dismiss();
 
-    if (!user) return;
+    if (!user) {
+      setLoading(false);
+      return;
+    }
 
     const unsub = onSnapshot(
       collection(db, "users", user.uid, "cart"),

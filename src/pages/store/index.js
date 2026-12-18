@@ -16,15 +16,20 @@ export default function Store() {
   const navigate = useNavigate();
   useEffect(() => {
     async function getProducts() {
-      const snapShot = await getDocs(collection(db, "products"));
-      const products = snapShot.docs.map((product) => ({
-        ...product.data(),
-        productId: product.id,
-      }));
-      return setProducts(products);
+      try {
+        const snapShot = await getDocs(collection(db, "products"));
+        const products = snapShot.docs.map((product) => ({
+          ...product.data(),
+          productId: product.id,
+        }));
+        setProducts(products);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
     }
     getProducts();
-    setLoading(false);
   }, []);
 
   async function handelAddToCart(product) {

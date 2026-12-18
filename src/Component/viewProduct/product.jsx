@@ -17,7 +17,7 @@ function ProductCard({
     : productDiscription;
   return (
     <div className="product-card">
-      <Link to={`${productId}`}>
+      <Link to={`/store/${productId}`}>
         <div className="product-image">
           <img src={imgSrc} alt="Product" />
         </div>
@@ -33,7 +33,7 @@ function ProductCard({
         >
           <>
             {productDescriptionShort}{" "}
-            {textIsLong && <Link to={`${productId}`}>view more</Link>}
+            {textIsLong && <Link to={`/store/${productId}`}>view more</Link>}
           </>
         </p>
 
