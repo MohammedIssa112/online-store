@@ -1,16 +1,19 @@
 import { useAuth } from "../../Component/AuthContext";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getDocs, collection } from "firebase/firestore";
 import { db } from "../../firebase";
 import Products from "../../Component/viewProduct/product";
 import { addToCart } from "../../utils/cart/cart";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "./style.css";
+import SearchBox from "../../Component/SearchBox/SearchBox";
+import ProductsSkeleton from "../../Component/ProductSkeleton/ProductSkeleton";
 export default function Store() {
   const [products, setProducts] = useState([]);
+  const [searchInput, setSearchInput] = useState("");
+  const [loading, setLoading] = useState(true);
   const { user } = useAuth();
   const navigate = useNavigate();
-
   useEffect(() => {
     async function getProducts() {
       const snapShot = await getDocs(collection(db, "products"));
@@ -18,6 +21,7 @@ export default function Store() {
         ...product.data(),
         productId: product.id,
       }));
+      setLoading(false);
       return setProducts(products);
     }
     getProducts();
@@ -34,24 +38,37 @@ export default function Store() {
       console.log(error.message);
     }
   }
-
+  const filtredProducts = useMemo(() => {
+    const q = searchInput.trim().toLowerCase();
+    if (!q) return products;
+    return products.filter(
+      (item) =>
+        item.productName?.toLowerCase().startsWith(q) ||
+        item.productName?.toLowerCase().includes(q),
+    );
+  }, [searchInput, products]);
+  function handelProductsSearch(e) {
+    setSearchInput(e.target.value);
+  }
+  if (loading) return <ProductsSkeleton />;
   return (
     <div>
       <h1>Store</h1>
+      <SearchBox value={searchInput} handelChange={handelProductsSearch} />
       <div className="products-container">
-        {products.map((pro) => (
+        {filtredProducts.map((pro) => (
           <div key={pro.productId}>
-            <Link to={`${pro.productId}`}>
-              <Products
-                onClick={() => console.log(pro.productId)}
-                product={pro}
-                imgSrc={pro.productImg}
-                productName={pro.productName}
-                productDiscription={pro.productDiscription}
-                productPrice={pro.productPrice}
-                addItem={handelAddToCart}
-              />
-            </Link>
+            <Products
+              productId={pro.productId}
+              onClick={() => console.log(pro.productId)}
+              product={pro}
+              imgSrc={pro.productImg}
+              productName={pro.productName}
+              productDiscription={pro.productDiscription}
+              productPrice={pro.productPrice}
+              addItem={handelAddToCart}
+              inStore={true}
+            />
 
             {/* <button onClick={handelAddToCart}>cart</button> */}
           </div>

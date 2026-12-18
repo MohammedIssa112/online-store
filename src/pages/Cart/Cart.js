@@ -11,17 +11,21 @@ import {
 } from "../../utils/cart/cart";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
+import CartSkeleton from "../../Component/CartSkeleton/CartSkeleton";
 export default function Cart() {
   const [cart, setCart] = useState([]);
+  const [loading, setLoading] = useState(true);
   const { user } = useAuth();
-  toast.dismiss();
   useEffect(() => {
+    toast.dismiss();
+
     if (!user) return;
 
     const unsub = onSnapshot(
       collection(db, "users", user.uid, "cart"),
       (snap) => {
         setCart(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+        setLoading(false);
       },
       (error) => console.error(error),
     );
@@ -31,6 +35,7 @@ export default function Cart() {
   const totalPrice = cart.reduce((total, item) => {
     return total + item.productPrice * item.quantity;
   }, 0);
+  if (loading) return <CartSkeleton />;
   if (cart.length < 1) {
     return (
       <div>

@@ -1,0 +1,18 @@
+.sk-product {
+  padding: 12px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.sk-product-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 14px;
+  border-radius: 10px;
+}
+
+.sk-product .sk-btn {
+  height: 38px;
+  margin-top: 8px;
+}

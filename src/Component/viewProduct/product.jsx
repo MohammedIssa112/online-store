@@ -1,4 +1,4 @@
-import React from "react";
+import { Link } from "react-router-dom";
 import "./style.css";
 
 function ProductCard({
@@ -8,17 +8,34 @@ function ProductCard({
   productPrice,
   addItem,
   product,
+  inStore = false,
+  productId,
 }) {
+  const textIsLong = productDiscription.length > 20;
+  const productDescriptionShort = textIsLong
+    ? productDiscription.slice(0, 20).trimEnd() + "..."
+    : productDiscription;
   return (
     <div className="product-card">
-      <div className="product-image">
-        <img src={imgSrc} alt="Product" />
-      </div>
+      <Link to={`${productId}`}>
+        <div className="product-image">
+          <img src={imgSrc} alt="Product" />
+        </div>
+      </Link>
 
       <div className="product-store-details">
         <h3>{productName}</h3>
 
-        <p className="product-discription">{productDiscription}</p>
+        <p
+          className={
+            inStore ? "product-store-discription" : "product-discription"
+          }
+        >
+          <>
+            {productDescriptionShort}{" "}
+            {textIsLong && <Link to={`${productId}`}>view more</Link>}
+          </>
+        </p>
 
         <div className="product-footer">
           <span className="product-price">${productPrice}</span>

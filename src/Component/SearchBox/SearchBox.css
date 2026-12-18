@@ -1,0 +1,55 @@
+.search-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+  padding: 0 14px;
+  height: 42px;
+  background: #f3f4f6;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  cursor: text;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.search-box:hover {
+  background: #eceef1;
+}
+
+/* لما الحقل يكون فعّال */
+.search-box:focus-within {
+  background: #fff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+.search-icon {
+  flex-shrink: 0;
+  font-size: 16px;
+  color: #6b7280;
+  transition: color 0.2s;
+}
+
+.search-box:focus-within .search-icon {
+  color: #4f46e5;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  font-family: inherit;
+  color: #111827;
+}
+
+.search-box input::placeholder {
+  color: #9ca3af;
+}
