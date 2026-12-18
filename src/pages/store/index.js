@@ -21,10 +21,10 @@ export default function Store() {
         ...product.data(),
         productId: product.id,
       }));
-      setLoading(false);
       return setProducts(products);
     }
     getProducts();
+    setLoading(false);
   }, []);
 
   async function handelAddToCart(product) {
@@ -50,29 +50,30 @@ export default function Store() {
   function handelProductsSearch(e) {
     setSearchInput(e.target.value);
   }
-  if (loading) return <ProductsSkeleton />;
   return (
     <div>
       <h1>Store</h1>
       <SearchBox value={searchInput} handelChange={handelProductsSearch} />
       <div className="products-container">
-        {filtredProducts.map((pro) => (
-          <div key={pro.productId}>
-            <Products
-              productId={pro.productId}
-              onClick={() => console.log(pro.productId)}
-              product={pro}
-              imgSrc={pro.productImg}
-              productName={pro.productName}
-              productDiscription={pro.productDiscription}
-              productPrice={pro.productPrice}
-              addItem={handelAddToCart}
-              inStore={true}
-            />
-
-            {/* <button onClick={handelAddToCart}>cart</button> */}
-          </div>
-        ))}
+        {loading ? (
+          <ProductsSkeleton />
+        ) : (
+          filtredProducts.map((pro) => (
+            <div key={pro.productId}>
+              <Products
+                productId={pro.productId}
+                onClick={() => console.log(pro.productId)}
+                product={pro}
+                imgSrc={pro.productImg}
+                productName={pro.productName}
+                productDiscription={pro.productDiscription}
+                productPrice={pro.productPrice}
+                addItem={handelAddToCart}
+                inStore={true}
+              />
+            </div>
+          ))
+        )}
       </div>
     </div>
   );
