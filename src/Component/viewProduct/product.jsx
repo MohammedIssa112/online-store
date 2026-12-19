@@ -10,6 +10,8 @@ function ProductCard({
   product,
   inStore = false,
   productId,
+  isAdmin = false,
+  handelDelete,
 }) {
   const textIsLong = productDiscription.length > 20;
   const productDescriptionShort = textIsLong
@@ -39,17 +41,27 @@ function ProductCard({
 
         <div className="product-footer">
           <span className="product-price">${productPrice}</span>
-
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              addItem(product);
-            }}
-            className="add-to-cart"
-          >
-            Add to Cart
-          </button>
+          {isAdmin ? (
+            <button
+              className="deleteProduct"
+              onClick={() => {
+                handelDelete(productId);
+              }}
+            >
+              delete
+            </button>
+          ) : (
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                addItem(product);
+              }}
+              className="add-to-cart"
+            >
+              Add to Cart
+            </button>
+          )}
         </div>
       </div>
     </div>

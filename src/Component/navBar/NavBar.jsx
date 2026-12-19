@@ -6,7 +6,7 @@ import "./navBar.css";
 import useCartCount from "../../utils/cart/useCartCount";
 export default function Navbar() {
   const navigate = useNavigate();
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, loading } = useAuth();
   const cartCount = useCartCount();
 
   const handleLogout = async () => {
@@ -22,10 +22,12 @@ export default function Navbar() {
 
       <div className="navbar-links">
         <NavLink to="/store">المنتجات</NavLink>
-        <NavLink to="/cart">
-          السلة{" "}
-          {cartCount > 0 && <span className="navbar-badge">{cartCount}</span>}
-        </NavLink>
+        {!isAdmin && !loading && (
+          <NavLink to="/cart">
+            السلة{" "}
+            {cartCount > 0 && <span className="navbar-badge">{cartCount}</span>}
+          </NavLink>
+        )}
         {isAdmin && <NavLink to="/admin">لوحة التحكم</NavLink>}
       </div>
 

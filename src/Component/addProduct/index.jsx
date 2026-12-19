@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useRef } from "react";
 import UserContext from "../UserContext";
 import { db } from "../../firebase";
 import { addDoc, collection } from "firebase/firestore";
@@ -6,11 +6,12 @@ import { imageToBase64 } from "../../utils/img/imgToBase64";
 import "./style.css";
 export default function AddProduct() {
   const { product, setProduct } = useContext(UserContext);
-  const [name, setName] = useState(null);
-  const [discription, setDiscription] = useState(null);
-  const [price, setPrice] = useState(null);
-  const [imgUrl, setImgUrl] = useState(null);
+  const [name, setName] = useState("");
+  const [discription, setDiscription] = useState("");
+  const [price, setPrice] = useState("");
+  const [imgUrl, setImgUrl] = useState("");
   const [loading, setLoading] = useState(false);
+  const imgRef = useRef(null);
   let id =
     product.length > 0 ? Math.max(...product.map((item) => item.id + 1)) : 1;
   const handelLoadingEnable =
@@ -42,6 +43,7 @@ export default function AddProduct() {
     setDiscription("");
     setPrice("");
     setImgUrl("");
+    imgRef.current.value = "";
     setLoading(false);
   }
   async function handleImageChange(e) {
@@ -108,6 +110,7 @@ export default function AddProduct() {
         <div className="form-group">
           <label htmlFor="productImage">Product Image</label>
           <input
+            ref={imgRef}
             type="file"
             id="productImage"
             accept="image/*"
@@ -116,7 +119,7 @@ export default function AddProduct() {
         </div>
 
         <button
-          style={{ cursor: handelLoadingEnable   ? "not-allowed" : "pointer" }}
+          style={{ cursor: handelLoadingEnable ? "not-allowed" : "pointer" }}
           disabled={handelLoadingEnable}
           onClick={handelAddProduct}
           className="submit-btn"
